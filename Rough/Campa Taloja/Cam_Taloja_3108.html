@@ -5,15 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
     <title>3108 Fleet Manager | Smart Dashboard</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* ======================== CSS VARIABLES FOR THEMING ======================== */
         :root {
-            /* Light Mode Colors */
             --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             --bg-secondary: #ffffff;
             --card-bg: rgba(255, 255, 255, 0.98);
@@ -25,8 +19,6 @@
             --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
             --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
-            
-            /* Brand Colors */
             --primary: #3b82f6;
             --primary-dark: #2563eb;
             --primary-light: #60a5fa;
@@ -36,25 +28,18 @@
             --danger: #ef4444;
             --warning: #fbbf24;
             --info: #06b6d4;
-            
-            /* Gradients */
             --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             --gradient-warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-            
-            /* Table Colors */
             --table-header-bg: #f8fafc;
             --table-row-hover: #f1f5f9;
             --table-border: #e2e8f0;
-            
-            /* Animation */
             --transition-fast: 150ms ease;
             --transition-normal: 300ms ease;
             --transition-slow: 500ms ease;
         }
 
-        /* Dark Mode Variables */
         [data-theme="dark"] {
             --bg-primary: linear-gradient(135deg, #1e1e2e 0%, #2d1b4e 100%);
             --bg-secondary: #1e1e2e;
@@ -67,8 +52,6 @@
             --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
             --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
             --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4);
-            
-            /* Table Colors Dark */
             --table-header-bg: #1e293b;
             --table-row-hover: #334155;
             --table-border: #334155;
@@ -84,46 +67,14 @@
             position: relative;
         }
 
-        /* App Container */
-        .app-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            animation: fadeIn 0.5s ease-out;
-        }
+        .app-container { max-width: 1400px; margin: 0 auto; animation: fadeIn 0.5s ease-out; }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Page animations */
-        .page {
-            display: none;
-            animation: fadeSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .page.active-page {
-            display: block;
-        }
-        
-        @keyframes fadeSlide {
-            from {
-                opacity: 0;
-                transform: translateY(20px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
+        .page { display: none; animation: fadeSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .page.active-page { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        /* Cards */
         .soft-card {
             background: var(--card-bg);
             border-radius: 2rem;
@@ -133,13 +84,8 @@
             transition: transform var(--transition-normal), box-shadow var(--transition-normal);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
+        .soft-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-xl); }
 
-        .soft-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-xl);
-        }
-
-        /* Headers */
         .card-header {
             padding: 1.5rem 2rem;
             background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
@@ -151,703 +97,220 @@
             flex-wrap: wrap;
             gap: 14px;
         }
-
-        [data-theme="dark"] .card-header {
-            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-        }
-
+        [data-theme="dark"] .card-header { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); }
         .card-header h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
+            font-size: 1.8rem; font-weight: 800;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
             letter-spacing: -0.02em;
         }
 
-        /* Search Section */
-        .search-section {
-            padding: 1.5rem 2rem;
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-        }
+        .search-section { padding: 1.5rem 2rem; background: var(--card-bg); border-bottom: 1px solid var(--border-color); }
 
-        /* Buttons */
         .btn {
-            border: none;
-            padding: 10px 24px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 0.875rem;
-            cursor: pointer;
+            border: none; padding: 10px 24px; border-radius: 60px;
+            font-weight: 600; font-size: 0.875rem; cursor: pointer;
             transition: all var(--transition-fast);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            position: relative;
-            overflow: hidden;
+            display: inline-flex; align-items: center; gap: 8px;
+            position: relative; overflow: hidden;
         }
-
         .btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 0; height: 0; border-radius: 50%;
             background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
+            transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s;
         }
+        .btn:active::before { width: 300px; height: 300px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: var(--shadow-sm); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); filter: brightness(1.05); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .btn-danger { background: linear-gradient(135deg, var(--danger), #dc2626); color: white; }
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .btn-sm { padding: 6px 16px; font-size: 0.75rem; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-        .btn:active::before {
-            width: 300px;
-            height: 300px;
-        }
+        .desktop-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .mobile-buttons { display: none; }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            filter: brightness(1.05);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, var(--danger), #dc2626);
-            color: white;
-        }
-
-        .btn-danger:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-sm {
-            padding: 6px 16px;
-            font-size: 0.75rem;
-        }
-
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        /* Desktop Buttons */
-        .desktop-buttons {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        /* Mobile Buttons Grid */
-        .mobile-buttons {
-            display: none;
-        }
-
-        /* Search Input */
-        .search-wrapper {
-            width: 100%;
-        }
-
+        .search-wrapper { width: 100%; }
         .search-wrapper input {
-            width: 100%;
-            padding: 14px 20px;
-            border: 2px solid var(--border-color);
-            border-radius: 60px;
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            font-family: inherit;
-            transition: all var(--transition-fast);
-            box-shadow: var(--shadow-sm);
+            width: 100%; padding: 14px 20px;
+            border: 2px solid var(--border-color); border-radius: 60px;
+            background: var(--bg-secondary); color: var(--text-primary);
+            font-size: 0.95rem; font-family: inherit;
+            transition: all var(--transition-fast); box-shadow: var(--shadow-sm);
         }
+        .search-wrapper input::placeholder { color: var(--text-light); }
+        .search-wrapper input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); transform: translateY(-1px); }
 
-        .search-wrapper input::placeholder {
-            color: var(--text-light);
-        }
+        .table-wrapper { overflow-x: auto; overflow-y: visible; scrollbar-width: thin; padding: 0; }
+        .table-wrapper::-webkit-scrollbar { height: 6px; background: transparent; }
+        .table-wrapper::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
 
-        .search-wrapper input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-            transform: translateY(-1px);
-        }
-
-        /* Table Styles - Enhanced for better display */
-        .table-wrapper {
-            overflow-x: auto;
-            overflow-y: visible;
-            scrollbar-width: thin;
-            padding: 0;
-        }
-
-        .table-wrapper::-webkit-scrollbar {
-            height: 6px;
-            background: transparent;
-        }
-
-        .table-wrapper::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 10px;
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-            font-size: 0.875rem;
-        }
-
-        /* Enhanced Table Header with exact columns as requested */
+        .data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.875rem; }
         .data-table th {
-            text-align: left;
-            padding: 16px 20px;
-            background: var(--table-header-bg);
-            color: var(--primary);
-            font-weight: 800;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            border-bottom: 3px solid var(--primary);
-            position: relative;
+            text-align: left; padding: 16px 20px;
+            background: var(--table-header-bg); color: var(--primary);
+            font-weight: 800; font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 0.8px; border-bottom: 3px solid var(--primary); position: relative;
         }
+        .data-table th:first-child { border-top-left-radius: 12px; }
+        .data-table th:last-child { border-top-right-radius: 12px; }
+        .data-table td { padding: 16px 20px; border-bottom: 1px solid var(--table-border); color: var(--text-primary); transition: background var(--transition-fast); font-size: 0.9rem; }
+        .data-table tr:hover td { background: var(--table-row-hover); }
 
-        .data-table th:first-child {
-            border-top-left-radius: 12px;
-        }
-
-        .data-table th:last-child {
-            border-top-right-radius: 12px;
-        }
-
-        .data-table td {
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--table-border);
-            color: var(--text-primary);
-            transition: background var(--transition-fast);
-            font-size: 0.9rem;
-        }
-
-        .data-table tr:hover td {
-            background: var(--table-row-hover);
-        }
-
-        /* Total Badge styling */
         .total-badge {
             background: linear-gradient(135deg, var(--primary-light), var(--primary));
-            color: white;
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 40px;
-            display: inline-block;
-            font-size: 0.8rem;
-            box-shadow: var(--shadow-sm);
-            min-width: 85px;
-            text-align: center;
+            color: white; font-weight: 700; padding: 6px 14px; border-radius: 40px;
+            display: inline-block; font-size: 0.8rem; box-shadow: var(--shadow-sm);
+            min-width: 85px; text-align: center;
         }
 
-        /* Action button in table */
         .view-action-btn {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 6px 16px;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all var(--transition-fast);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            color: white; border: none; padding: 6px 16px; border-radius: 30px;
+            font-size: 0.75rem; font-weight: 600; cursor: pointer;
+            transition: all var(--transition-fast); display: inline-flex; align-items: center; gap: 6px;
         }
+        .view-action-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); filter: brightness(1.05); }
 
-        .view-action-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-sm);
-            filter: brightness(1.05);
-        }
-
-        /* Details Grid */
-        .details-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-            padding: 2rem;
-        }
-
-        @media (max-width: 640px) {
-            .details-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.75rem;
-                padding: 1rem;
-            }
-        }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; padding: 2rem; }
+        @media (max-width: 640px) { .details-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; padding: 1rem; } }
 
         .detail-card {
             background: linear-gradient(135deg, var(--card-bg), rgba(255,255,255,0.05));
-            border-radius: 1.2rem;
-            padding: 1rem 1.2rem;
-            transition: all var(--transition-fast);
-            border: 1px solid var(--border-color);
-            cursor: pointer;
+            border-radius: 1.2rem; padding: 1rem 1.2rem;
+            transition: all var(--transition-fast); border: 1px solid var(--border-color); cursor: pointer;
         }
+        .detail-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+        .detail-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--secondary); font-weight: 700; }
+        .detail-value { font-weight: 700; font-size: 0.95rem; margin-top: 6px; color: var(--text-primary); word-break: break-word; }
 
-        .detail-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--primary);
-        }
+        .action-row { padding: 1rem 2rem 2rem; display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap; }
 
-        .detail-label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--secondary);
-            font-weight: 700;
-        }
-
-        .detail-value {
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-top: 6px;
-            color: var(--text-primary);
-            word-break: break-word;
-        }
-
-        /* Action Row */
-        .action-row {
-            padding: 1rem 2rem 2rem;
-            display: flex;
-            gap: 14px;
-            justify-content: flex-end;
-            flex-wrap: wrap;
-        }
-
-        /* Modal Styles */
         .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(12px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            visibility: hidden;
-            opacity: 0;
-            transition: all var(--transition-normal);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(12px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000; visibility: hidden; opacity: 0; transition: all var(--transition-normal);
         }
-
-        .modal-overlay.active {
-            visibility: visible;
-            opacity: 1;
-        }
-
+        .modal-overlay.active { visibility: visible; opacity: 1; }
         .modal-box {
-            background: var(--card-bg);
-            width: 92%;
-            max-width: 900px;
-            max-height: 85vh;
-            border-radius: 2rem;
-            overflow-y: auto;
-            box-shadow: var(--shadow-xl);
+            background: var(--card-bg); width: 92%; max-width: 900px; max-height: 85vh;
+            border-radius: 2rem; overflow-y: auto; box-shadow: var(--shadow-xl);
             animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-
-        @keyframes modalPop {
-            from {
-                transform: scale(0.9);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
+        @keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
         .modal-header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            padding: 1.2rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            color: white;
+            padding: 1.2rem 1.5rem; display: flex; justify-content: space-between;
+            align-items: center; position: sticky; top: 0; z-index: 10; color: white;
         }
+        .modal-header h3 { font-size: 1.3rem; font-weight: 700; }
+        .close-modal { background: none; border: none; font-size: 2rem; cursor: pointer; color: white; transition: transform var(--transition-fast); line-height: 1; }
+        .close-modal:hover { transform: rotate(90deg); }
+        .modal-body { padding: 1.5rem; }
 
-        .modal-header h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--secondary); }
+        .field input, .field select, .field textarea {
+            padding: 12px 16px; border-radius: 16px; border: 2px solid var(--border-color);
+            background: var(--bg-secondary); color: var(--text-primary);
+            font-size: 0.9rem; transition: all var(--transition-fast); font-family: inherit;
         }
+        .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+        .field input:disabled { background: var(--text-light); cursor: not-allowed; }
+        .fullwidth { grid-column: 1 / -1; }
 
-        .close-modal {
-            background: none;
-            border: none;
-            font-size: 2rem;
-            cursor: pointer;
-            color: white;
-            transition: transform var(--transition-fast);
-            line-height: 1;
-        }
+        .cng-panel { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .fix-toggle { background: var(--table-header-bg); padding: 6px 14px; border-radius: 40px; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
-        .close-modal:hover {
-            transform: rotate(90deg);
-        }
-
-        .modal-body {
-            padding: 1.5rem;
-        }
-
-        /* Form Styles */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .field label {
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--secondary);
-        }
-
-        .field input, 
-        .field select, 
-        .field textarea {
-            padding: 12px 16px;
-            border-radius: 16px;
-            border: 2px solid var(--border-color);
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            font-size: 0.9rem;
-            transition: all var(--transition-fast);
-            font-family: inherit;
-        }
-
-        .field input:focus, 
-        .field select:focus, 
-        .field textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-        }
-
-        .field input:disabled {
-            background: var(--text-light);
-            cursor: not-allowed;
-        }
-
-        .fullwidth {
-            grid-column: 1 / -1;
-        }
-
-        /* CNG Panel */
-        .cng-panel {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .fix-toggle {
-            background: var(--table-header-bg);
-            padding: 6px 14px;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        /* Autocomplete Styles */
-        .autocomplete-wrap {
-            position: relative;
-        }
-
+        .autocomplete-wrap { position: relative; }
         .autocomplete-list {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: var(--card-bg);
-            border-radius: 16px;
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 9999;
-            display: none;
-            box-shadow: var(--shadow-lg);
-            margin-top: 6px;
-            border: 1px solid var(--border-color);
+            position: absolute; top: 100%; left: 0; right: 0;
+            background: var(--card-bg); border-radius: 16px; max-height: 200px;
+            overflow-y: auto; z-index: 9999; display: none;
+            box-shadow: var(--shadow-lg); margin-top: 6px; border: 1px solid var(--border-color);
         }
+        .autocomplete-item { padding: 12px 16px; cursor: pointer; font-size: 0.85rem; transition: all var(--transition-fast); color: var(--text-primary); }
+        .autocomplete-item:hover { background: var(--primary); color: white; }
 
-        .autocomplete-item {
-            padding: 12px 16px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: all var(--transition-fast);
-            color: var(--text-primary);
-        }
+        .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--border-color); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 0.6s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .autocomplete-item:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        /* Spinner */
-        .spinner {
-            display: inline-block;
-            width: 18px;
-            height: 18px;
-            border: 3px solid var(--border-color);
-            border-top: 3px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 0.6s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Responsive Design */
         @media (max-width: 768px) {
-            body {
-                padding: 12px;
-            }
-
-            .card-header {
-                padding: 1rem 1.2rem;
-            }
-
-            .card-header h2 {
-                font-size: 1.3rem;
-            }
-
-            .search-section {
-                padding: 1rem 1.2rem;
-            }
-
-            .desktop-buttons {
-                display: none;
-            }
-
-            .mobile-buttons {
-                display: grid !important;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-                margin-top: 16px;
-                width: 100%;
-            }
-
-            .mobile-buttons .btn {
-                width: 100%;
-                justify-content: center;
-                padding: 12px 16px;
-                font-size: 0.85rem;
-            }
-
-            .data-table th,
-            .data-table td {
-                padding: 12px 12px;
-                font-size: 0.7rem;
-            }
-
-            .total-badge {
-                padding: 4px 8px;
-                font-size: 0.7rem;
-                min-width: 65px;
-            }
-
-            .view-action-btn {
-                padding: 4px 10px;
-                font-size: 0.65rem;
-            }
-
-            .btn {
-                padding: 8px 18px;
-                font-size: 0.8rem;
-            }
-
-            .modal-box {
-                width: 95%;
-                border-radius: 1.5rem;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
+            body { padding: 12px; }
+            .card-header { padding: 1rem 1.2rem; }
+            .card-header h2 { font-size: 1.3rem; }
+            .search-section { padding: 1rem 1.2rem; }
+            .desktop-buttons { display: none; }
+            .mobile-buttons { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; width: 100%; }
+            .mobile-buttons .btn { width: 100%; justify-content: center; padding: 12px 16px; font-size: 0.85rem; }
+            .data-table th, .data-table td { padding: 12px 12px; font-size: 0.7rem; }
+            .total-badge { padding: 4px 8px; font-size: 0.7rem; min-width: 65px; }
+            .view-action-btn { padding: 4px 10px; font-size: 0.65rem; }
+            .btn { padding: 8px 18px; font-size: 0.8rem; }
+            .modal-box { width: 95%; border-radius: 1.5rem; }
+            .form-grid { grid-template-columns: 1fr; gap: 1rem; }
         }
 
-        /* Scrollbar Styling */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--table-header-bg); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
 
-        ::-webkit-scrollbar-track {
-            background: var(--table-header-bg);
-            border-radius: 10px;
-        }
+        .loading-skeleton { background: linear-gradient(90deg, var(--border-color) 25%, var(--table-header-bg) 50%, var(--border-color) 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
+        @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-dark);
-        }
-
-        /* Loading States */
-        .loading-skeleton {
-            background: linear-gradient(90deg, var(--border-color) 25%, var(--table-header-bg) 50%, var(--border-color) 75%);
-            background-size: 200% 100%;
-            animation: loading 1.5s infinite;
-        }
-
-        @keyframes loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-        
-        /* Hide scrollbars but keep scrolling */
-        .table-wrapper::-webkit-scrollbar,
-        .modal-box::-webkit-scrollbar,
-        .autocomplete-list::-webkit-scrollbar,
-        .details-grid::-webkit-scrollbar,
-        body::-webkit-scrollbar {
-            width: 0px;
-            height: 0px;
-            background: transparent;
-            display: none;
-        }
-        
-        .table-wrapper,
-        .modal-box,
-        .autocomplete-list,
-        .details-grid,
-        body {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        
-        .table-wrapper {
-            overflow-x: auto;
-            overflow-y: visible;
-            -webkit-overflow-scrolling: touch;
-        }
-        
-        .modal-body {
-            overflow-y: auto;
-            max-height: calc(85vh - 70px);
-            scrollbar-width: none;
-        }
-        
-        @media (max-width: 768px) {
-            .table-wrapper {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-        }
+        .table-wrapper::-webkit-scrollbar, .modal-box::-webkit-scrollbar, .autocomplete-list::-webkit-scrollbar, .details-grid::-webkit-scrollbar, body::-webkit-scrollbar { width: 0px; height: 0px; background: transparent; display: none; }
+        .table-wrapper, .modal-box, .autocomplete-list, .details-grid, body { scrollbar-width: none; -ms-overflow-style: none; }
+        .table-wrapper { overflow-x: auto; overflow-y: visible; -webkit-overflow-scrolling: touch; }
+        .modal-body { overflow-y: auto; max-height: calc(85vh - 70px); scrollbar-width: none; }
+        @media (max-width: 768px) { .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; } }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <!-- PAGE 1 - LIST with Enhanced Table -->
         <div id="page1" class="page active-page">
             <div class="soft-card">
                 <div class="card-header">
                     <h2>🚛 3108 · Fleet Manager</h2>
-                    
-                    <!-- Desktop Buttons -->
                     <div class="desktop-buttons">
-                        <button id="refreshBtnP1" class="btn btn-outline">
-                            <span>⟳</span> Refresh
-                        </button>
-                        <button id="addNewBtn" class="btn btn-primary">
-                            <span>+</span> Add New Trip
-                        </button>
+                        <button id="refreshBtnP1" class="btn btn-outline"><span>⟳</span> Refresh</button>
+                        <button id="addNewBtn" class="btn btn-primary"><span>+</span> Add New Trip</button>
                     </div>
                 </div>
-                
-                <!-- Search Section -->
                 <div class="search-section">
                     <div class="search-wrapper">
-                        <input type="text" id="searchInput" placeholder="🔍 Search by LR No, Distributor, Sr No...">
+                        <input type="text" id="searchInput" placeholder="🔍 Search by Coc LR No, Consignee, Sr No...">
                     </div>
-                    
-                    <!-- Mobile Buttons -->
                     <div class="mobile-buttons">
-                        <button id="mobileRefreshBtn" class="btn btn-outline">
-                            <span>⟳</span> Refresh
-                        </button>
-                        <button id="mobileAddBtn" class="btn btn-primary">
-                            <span>+</span> Add Trip
-                        </button>
+                        <button id="mobileRefreshBtn" class="btn btn-outline"><span>⟳</span> Refresh</button>
+                        <button id="mobileAddBtn" class="btn btn-primary"><span>+</span> Add Trip</button>
                     </div>
                 </div>
-                
                 <div class="table-wrapper">
                     <table class="data-table">
                         <thead>
                             <tr>
                                 <th>Sr. No</th>
                                 <th>Date</th>
-                                <th>LR No</th>
+                                <th>Coc LR No (Load ID)</th>
                                 <th>Total Amount</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody id="tableBody">
-                            <tr>
-                                <td colspan="5" style="text-align:center;">
-                                    <div class="spinner"></div> Loading trips...
-                                </td>
-                            </tr>
+                            <tr><td colspan="5" style="text-align:center;"><div class="spinner"></div> Loading trips...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
 
-        <!-- PAGE 2 - DETAIL -->
         <div id="page2" class="page">
             <div class="soft-card">
                 <div class="card-header">
@@ -865,7 +328,6 @@
         </div>
     </div>
 
-    <!-- Global Modal Alert -->
     <div id="globalModal" class="modal-overlay">
         <div class="modal-box" style="max-width: 450px;">
             <div class="modal-header">
@@ -881,7 +343,6 @@
         </div>
     </div>
 
-    <!-- Form Modal -->
     <div id="formModal" class="modal-overlay">
         <div class="modal-box">
             <div class="modal-header">
@@ -911,11 +372,9 @@
                 } catch(e) { }
             }
         }
-
         window.addEventListener('DOMContentLoaded', syncThemeWithParent);
         window.addEventListener('storage', syncThemeWithParent);
         setInterval(syncThemeWithParent, 1000);
-        
         window.addEventListener('message', function(event) {
             if (event.data && event.data.type === 'themeChange') {
                 const newTheme = event.data.theme;
@@ -925,28 +384,66 @@
                 }
             }
         });
-        
+
         /* ======================== CONFIGURATION ======================== */
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzoDds81u8M5N8micA_hoIBgCS7aCFm0NUmwW6XLH4m_fRJ8R9pGqjgFGMeBxBd2dSL/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpL75gSWIv6RmOjK1ZVEtersbpemKpGpfzPFM9NG_deqXCmYBOunsAVJZoRiEHSnlM/exec";
         const SPREADSHEET_ID = "1GaphoayNzhbQ8RV9z1D45Djr5hsRjUPgyKrtmkjjhGI";
         const SHEET_NAME = "Cam_Taloja_3108";
         const DIST_SHEET = "Distributor";
         const DEFAULT_CNG_RATE = "98";
-        
+
         const CACHE_KEY = "fleet_trips_cache_3108";
         const DIST_CACHE_KEY = "fleet_dist_cache_3108";
         const CACHE_TTL = 15 * 60 * 1000;
-        
+
+        const HDR = {
+            SR_NO: "Sr. No",
+            TRIP_NO: "Trip No",
+            DATE: "Date",
+            INVOICE_NO: "Invoice No",
+            COC_LR_NO: "Coc LR No (Load ID)",
+            SCL_LR_NO: "SCL LR No",
+            LOAD_SHEET: "Load Sheet",
+            START_KM: "Start KM",
+            END_KM: "End KM",
+            DISTANCE: "Distance",
+            FOOD_AMT: "Food Amt",
+            ADVANCE: "Advance",
+            SALARY: "Salary",
+            CNG_TANK: "CNG Tank",
+            CNG_RATE: "CNG Rate",
+            CNG_COST: "CNG Cost",
+			CONSIGNOR: "Consignor",
+            CONSIGNEE: "Consignee",
+            DESTINATION: "Destination",
+            UNLOADING_CHARGE: "Unloading Charge",
+			DRIVER_NAME: "Driver Name",   // ← NEW
+            EWAY_BILL_NO: "EWay Bill No",
+            NEFT_DATE: "NEFT Date",
+            NEFT_AMT: "NEFT Amt",
+            NOTE: "Note"
+        };
+
+        const DIST_HDR = {
+            SR_NO: "Sr. No",
+            DISTRIBUTOR: "Distributor",
+            DESTINATION: "Destination",
+            CONSIGNOR: "Consignor",
+            DRIVER_NAME: "Driver Name"
+        };
+
         let allTrips = [];
         let currentViewTrip = null;
         let destinationOptions = [];
         let distributorOptions = [];
+        let consignorOptions = [];
+        let driverNameOptions = [];
         let preloadInProgress = false;
         let searchDebounceTimer = null;
-        let saveInProgress = false;  // FIXED: Prevent double submissions
-        
+        let saveInProgress = false;
+
         const dom = {};
-        
+
         function cacheDomElements() {
             dom.page1 = document.getElementById('page1');
             dom.page2 = document.getElementById('page2');
@@ -967,25 +464,18 @@
             dom.formModalTitle = document.getElementById('formModalTitle');
             dom.formModalBody = document.getElementById('formModalBody');
         }
-        
-        /* ======================== DATE FORMATTING FUNCTIONS (UI ONLY) ======================== */
-        // This function is ONLY for display formatting - NOT for saving
+
+        /* ======================== DATE FORMATTING ======================== */
         function formatToDDMMYYYY(dateInput) {
             if (!dateInput || dateInput === '') return '—';
-            
             try {
-                // Handle YYYY-MM-DD format (from Google Sheets or date input)
                 if (typeof dateInput === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateInput)) {
                     const [year, month, day] = dateInput.split('-');
                     return `${day}/${month}/${year}`;
                 }
-                
-                // Handle DD/MM/YYYY format (already formatted)
                 if (typeof dateInput === 'string' && /^\d{2}\/\d{2}\/\d{4}$/.test(dateInput)) {
                     return dateInput;
                 }
-                
-                // Handle any other format by parsing
                 const dateObj = new Date(dateInput);
                 if (!isNaN(dateObj.getTime())) {
                     const year = dateObj.getFullYear();
@@ -993,57 +483,42 @@
                     const day = String(dateObj.getDate()).padStart(2, '0');
                     return `${day}/${month}/${year}`;
                 }
-                
                 return '—';
-            } catch (error) {
-                console.error('Date display formatting error:', error);
-                return '—';
-            }
+            } catch (error) { console.error('Date display formatting error:', error); return '—'; }
         }
-        
-        // Helper function to convert stored YYYY-MM-DD to display format for input fields
+
         function formatToYYYYMMDD(dateString) {
             if (!dateString || dateString === '') return '';
-            
             try {
-                // If already in YYYY-MM-DD format, return as is
-                if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
-                    return dateString;
-                }
-                
-                // Convert from DD/MM/YYYY to YYYY-MM-DD for input fields
+                if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return dateString;
                 if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateString)) {
                     const [day, month, year] = dateString.split('/');
                     return `${year}-${month}-${day}`;
                 }
-                
                 return '';
-            } catch (error) {
-                console.error('Date conversion error:', error);
-                return '';
-            }
+            } catch (error) { console.error('Date conversion error:', error); return ''; }
         }
-        
+
         function formatDisplayDate(dateInput) {
             if (!dateInput) return '—';
             const formatted = formatToDDMMYYYY(dateInput);
             return formatted || '—';
         }
-        
+
         function escapeHtml(str) {
             if (!str) return '';
             return String(str).replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
-        
+
         function computeTotal(trip) {
-            const food = parseFloat(trip["Food Amt"]) || 0;
-            const adv = parseFloat(trip["Advance"]) || 0;
-            const sal = parseFloat(trip["Salary"]) || 0;
-            const cng = parseFloat(trip["CNG Cost"]) || 0;
-            const unload = parseFloat(trip["Unloading Charge"]) || 0;
+            const food = parseFloat(trip[HDR.FOOD_AMT]) || 0;
+            const adv = parseFloat(trip[HDR.ADVANCE]) || 0;
+            const sal = parseFloat(trip[HDR.SALARY]) || 0;
+            const cng = parseFloat(trip[HDR.CNG_COST]) || 0;
+            const unload = parseFloat(trip[HDR.UNLOADING_CHARGE]) || 0;
             return (food + adv + sal + cng + unload).toFixed(2);
         }
-        
+
         function showModal(msg, title = "Message", isConfirm = false, onConfirm = null, autoClose = 0) {
             if (!dom.globalModal) return;
             dom.modalTitle.innerText = title;
@@ -1058,7 +533,7 @@
             dom.globalModal.classList.add('active');
             if (autoClose > 0) setTimeout(() => dom.globalModal.classList.remove('active'), autoClose);
         }
-        
+
         function showSpinner(element, show, customHtml = null) {
             if (!element) return;
             if (show) {
@@ -1072,54 +547,38 @@
                 if (original) element.innerHTML = original;
             }
         }
-        
+
         async function fetchWithBackgroundCache(url, cacheKey, ttl) {
             const cached = localStorage.getItem(cacheKey);
             let cachedData = null;
-            
             if (cached) {
                 try {
                     const { data, timestamp } = JSON.parse(cached);
-                    if (Date.now() - timestamp < ttl) {
-                        cachedData = data;
-                    }
+                    if (Date.now() - timestamp < ttl) cachedData = data;
                 } catch (e) { }
             }
-            
             if (cachedData && !preloadInProgress) {
                 fetchFreshDataInBackground(url, cacheKey);
                 return cachedData;
             }
-            
             try {
                 const response = await fetch(url);
                 const result = await response.json();
                 if (result.status === "success" && Array.isArray(result.data)) {
-                    // Store dates as-is from Google Sheets (expected to be YYYY-MM-DD)
-                    localStorage.setItem(cacheKey, JSON.stringify({
-                        data: result.data,
-                        timestamp: Date.now()
-                    }));
+                    localStorage.setItem(cacheKey, JSON.stringify({ data: result.data, timestamp: Date.now() }));
                     return result.data;
                 }
                 return [];
-            } catch (err) {
-                console.error("Fetch error:", err);
-                return cachedData || [];
-            }
+            } catch (err) { console.error("Fetch error:", err); return cachedData || []; }
         }
-        
+
         async function fetchFreshDataInBackground(url, cacheKey) {
             preloadInProgress = true;
             try {
                 const response = await fetch(url);
                 const result = await response.json();
                 if (result.status === "success" && Array.isArray(result.data)) {
-                    localStorage.setItem(cacheKey, JSON.stringify({
-                        data: result.data,
-                        timestamp: Date.now()
-                    }));
-                    
+                    localStorage.setItem(cacheKey, JSON.stringify({ data: result.data, timestamp: Date.now() }));
                     if (cacheKey === CACHE_KEY && result.data.length !== allTrips.length) {
                         allTrips = result.data;
                         renderTablePage1(dom.searchInput?.value || "");
@@ -1128,63 +587,64 @@
                         updateDistributorOptionsFromData(result.data);
                     }
                 }
-            } catch (err) {
-                console.warn("Background fetch failed:", err);
-            } finally {
-                preloadInProgress = false;
-            }
+            } catch (err) { console.warn("Background fetch failed:", err); }
+            finally { preloadInProgress = false; }
         }
-        
+
         async function loadTripsFast() {
             const url = `${SCRIPT_URL}?spreadsheetId=${SPREADSHEET_ID}&sheetName=${SHEET_NAME}&_=${Date.now()}`;
             const data = await fetchWithBackgroundCache(url, CACHE_KEY, CACHE_TTL);
             allTrips = data;
             return allTrips;
         }
-        
+
         async function loadDistributorFast() {
             const url = `${SCRIPT_URL}?spreadsheetId=${SPREADSHEET_ID}&sheetName=${DIST_SHEET}&_=${Date.now()}`;
             const data = await fetchWithBackgroundCache(url, DIST_CACHE_KEY, CACHE_TTL);
             updateDistributorOptionsFromData(data);
-            return { destinationOptions, distributorOptions };
+            return { destinationOptions, distributorOptions, consignorOptions, driverNameOptions };
         }
-        
+
         function updateDistributorOptionsFromData(data) {
             const destinations = new Set();
             const distributors = new Set();
+            const consignors = new Set();
+            const drivers = new Set();
             data.forEach(row => {
-                if (row.Destination && row.Destination.trim()) destinations.add(row.Destination.trim());
-                if (row.Distributor && row.Distributor.trim()) distributors.add(row.Distributor.trim());
+                if (row[DIST_HDR.DESTINATION] && row[DIST_HDR.DESTINATION].trim()) destinations.add(row[DIST_HDR.DESTINATION].trim());
+                if (row[DIST_HDR.DISTRIBUTOR] && row[DIST_HDR.DISTRIBUTOR].trim()) distributors.add(row[DIST_HDR.DISTRIBUTOR].trim());
+                if (row[DIST_HDR.CONSIGNOR] && row[DIST_HDR.CONSIGNOR].trim()) consignors.add(row[DIST_HDR.CONSIGNOR].trim());
+                if (row[DIST_HDR.DRIVER_NAME] && row[DIST_HDR.DRIVER_NAME].trim()) drivers.add(row[DIST_HDR.DRIVER_NAME].trim());
             });
             destinationOptions = Array.from(destinations);
             distributorOptions = Array.from(distributors);
+            consignorOptions = Array.from(consignors);
+            driverNameOptions = Array.from(drivers);
         }
-        
+
         async function fetchExistingDistributorData(forceRefresh = false) {
             if (forceRefresh) localStorage.removeItem(DIST_CACHE_KEY);
             const url = `${SCRIPT_URL}?spreadsheetId=${SPREADSHEET_ID}&sheetName=${DIST_SHEET}&_=${Date.now()}`;
             const response = await fetch(url);
             const result = await response.json();
             if (result.status === "success" && Array.isArray(result.data)) {
-                localStorage.setItem(DIST_CACHE_KEY, JSON.stringify({
-                    data: result.data,
-                    timestamp: Date.now()
-                }));
+                localStorage.setItem(DIST_CACHE_KEY, JSON.stringify({ data: result.data, timestamp: Date.now() }));
                 return result.data;
             }
             return [];
         }
-        
-        async function addRowToDistributorSheet(srNo, distributor, destination) {
+
+        async function addRowToDistributorSheetFull(payload) {
             try {
                 const params = new URLSearchParams();
                 params.append("action", "insert");
                 params.append("spreadsheetId", SPREADSHEET_ID);
                 params.append("sheetName", DIST_SHEET);
-                params.append("Sr. No", srNo.toString());
-                params.append("Distributor", distributor || "");
-                params.append("Destination", destination || "");
-
+                params.append("Sr. No", (payload.srNo ?? "").toString());
+                params.append(DIST_HDR.DISTRIBUTOR, payload.distributor || "");
+                params.append(DIST_HDR.DESTINATION, payload.destination || "");
+                params.append(DIST_HDR.CONSIGNOR, payload.consignor || "");
+                params.append(DIST_HDR.DRIVER_NAME, payload.driverName || "");
                 const response = await fetch(SCRIPT_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -1192,13 +652,10 @@
                 });
                 const result = await response.json();
                 return result.status === "success";
-            } catch (err) {
-                console.error("Add row error:", err);
-                return false;
-            }
+            } catch (err) { console.error("Add row (full) error:", err); return false; }
         }
-        
-        async function updateDistributorRow(srNo, distributor, destination) {
+
+        async function updateDistributorRowFull(srNo, payload) {
             try {
                 const rowIndex = parseInt(srNo) + 1;
                 const params = new URLSearchParams();
@@ -1207,9 +664,10 @@
                 params.append("sheetName", DIST_SHEET);
                 params.append("rowIndex", rowIndex.toString());
                 params.append("Sr. No", srNo.toString());
-                params.append("Distributor", distributor || "");
-                params.append("Destination", destination || "");
-
+                if (payload.distributor !== undefined) params.append(DIST_HDR.DISTRIBUTOR, payload.distributor || "");
+                if (payload.destination !== undefined) params.append(DIST_HDR.DESTINATION, payload.destination || "");
+                if (payload.consignor !== undefined) params.append(DIST_HDR.CONSIGNOR, payload.consignor || "");
+                if (payload.driverName !== undefined) params.append(DIST_HDR.DRIVER_NAME, payload.driverName || "");
                 const response = await fetch(SCRIPT_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -1217,142 +675,205 @@
                 });
                 const result = await response.json();
                 return result.status === "success";
-            } catch (err) {
-                console.error("Update row error:", err);
-                return false;
-            }
+            } catch (err) { console.error("Update row (full) error:", err); return false; }
         }
-        
-        async function smartSaveToDistributorSheet(distributorVal, destinationVal, existingData) {
+
+        async function smartSaveToDistributorSheet(consigneeVal, destinationVal, consignorVal, driverNameVal, existingData) {
             const addedItems = [];
             let dataModified = false;
-            if ((!distributorVal || distributorVal.trim() === "") && (!destinationVal || destinationVal.trim() === "")) {
+
+            const normalizedDist = consigneeVal ? consigneeVal.trim() : "";
+            const normalizedDest = destinationVal ? destinationVal.trim() : "";
+            const normalizedConsignor = consignorVal ? consignorVal.trim() : "";
+            const normalizedDriver = driverNameVal ? driverNameVal.trim() : "";
+
+            if (!normalizedDist && !normalizedDest && !normalizedConsignor && !normalizedDriver) {
                 return { addedItems, dataModified: false };
             }
-            
+
             let currentData = JSON.parse(JSON.stringify(existingData));
-            const normalizedDist = distributorVal ? distributorVal.trim() : "";
-            const normalizedDest = destinationVal ? destinationVal.trim() : "";
-            
-            const distExists = normalizedDist && currentData.some(row => row.Distributor === normalizedDist);
-            const destExists = normalizedDest && currentData.some(row => row.Destination === normalizedDest);
-            
+
+            /* ---------- Distributor / Destination logic ---------- */
+            const distExists = normalizedDist && currentData.some(row => (row[DIST_HDR.DISTRIBUTOR] || "").trim() === normalizedDist);
+            const destExists = normalizedDest && currentData.some(row => (row[DIST_HDR.DESTINATION] || "").trim() === normalizedDest);
+
             if (normalizedDist && normalizedDest && !distExists && !destExists) {
-                const completelyEmptyRowIndex = currentData.findIndex(row => (!row.Distributor || row.Distributor === "") && (!row.Destination || row.Destination === ""));
-                if (completelyEmptyRowIndex !== -1) {
-                    const srNo = currentData[completelyEmptyRowIndex]['Sr. No'];
-                    const success = await updateDistributorRow(srNo, normalizedDist, normalizedDest);
-                    if (success) {
+                const emptyIdx = currentData.findIndex(row =>
+                    (!row[DIST_HDR.DISTRIBUTOR] || row[DIST_HDR.DISTRIBUTOR] === "") &&
+                    (!row[DIST_HDR.DESTINATION] || row[DIST_HDR.DESTINATION] === ""));
+                if (emptyIdx !== -1) {
+                    const srNo = currentData[emptyIdx][DIST_HDR.SR_NO];
+                    if (await updateDistributorRowFull(srNo, { distributor: normalizedDist, destination: normalizedDest })) {
                         addedItems.push(`Added "${normalizedDist}" + "${normalizedDest}" to existing row`);
-                        currentData[completelyEmptyRowIndex].Distributor = normalizedDist;
-                        currentData[completelyEmptyRowIndex].Destination = normalizedDest;
+                        currentData[emptyIdx][DIST_HDR.DISTRIBUTOR] = normalizedDist;
+                        currentData[emptyIdx][DIST_HDR.DESTINATION] = normalizedDest;
                         dataModified = true;
                     }
                 } else {
-                    const maxSrNo = currentData.reduce((max, row) => Math.max(max, parseInt(row['Sr. No']) || 0), 0);
-                    const newSrNo = maxSrNo + 1;
-                    const success = await addRowToDistributorSheet(newSrNo, normalizedDist, normalizedDest);
-                    if (success) {
+                    const maxSrNo = currentData.reduce((m, r) => Math.max(m, parseInt(r[DIST_HDR.SR_NO]) || 0), 0);
+                    if (await addRowToDistributorSheetFull({ srNo: maxSrNo + 1, distributor: normalizedDist, destination: normalizedDest })) {
                         addedItems.push(`Created new entry: "${normalizedDist}" + "${normalizedDest}"`);
-                        currentData.push({ 'Sr. No': newSrNo.toString(), Distributor: normalizedDist, Destination: normalizedDest });
+                        currentData.push({
+                            [DIST_HDR.SR_NO]: String(maxSrNo + 1),
+                            [DIST_HDR.DISTRIBUTOR]: normalizedDist,
+                            [DIST_HDR.DESTINATION]: normalizedDest,
+                            [DIST_HDR.CONSIGNOR]: "",
+                            [DIST_HDR.DRIVER_NAME]: ""
+                        });
                         dataModified = true;
                     }
                 }
-            }
-            else if (normalizedDist && !distExists) {
-                let targetRowIndex = -1;
+            } else if (normalizedDist && !distExists) {
+                let targetIdx = -1;
                 if (normalizedDest) {
-                    targetRowIndex = currentData.findIndex(row => (!row.Distributor || row.Distributor === "") && row.Destination === normalizedDest);
+                    targetIdx = currentData.findIndex(r =>
+                        (!r[DIST_HDR.DISTRIBUTOR] || r[DIST_HDR.DISTRIBUTOR] === "") &&
+                        (r[DIST_HDR.DESTINATION] || "").trim() === normalizedDest);
                 }
-                if (targetRowIndex === -1) {
-                    targetRowIndex = currentData.findIndex(row => (!row.Distributor || row.Distributor === ""));
-                }
-                if (targetRowIndex !== -1) {
-                    const srNo = currentData[targetRowIndex]['Sr. No'];
-                    const existingDest = currentData[targetRowIndex].Destination || "";
-                    const success = await updateDistributorRow(srNo, normalizedDist, existingDest);
-                    if (success) {
-                        addedItems.push(`Added Distributor "${normalizedDist}" to existing row`);
-                        currentData[targetRowIndex].Distributor = normalizedDist;
+                if (targetIdx === -1) targetIdx = currentData.findIndex(r => !r[DIST_HDR.DISTRIBUTOR] || r[DIST_HDR.DISTRIBUTOR] === "");
+                if (targetIdx !== -1) {
+                    const srNo = currentData[targetIdx][DIST_HDR.SR_NO];
+                    if (await updateDistributorRowFull(srNo, { distributor: normalizedDist })) {
+                        addedItems.push(`Added Consignee "${normalizedDist}" to existing row`);
+                        currentData[targetIdx][DIST_HDR.DISTRIBUTOR] = normalizedDist;
                         dataModified = true;
                     }
                 } else {
-                    const maxSrNo = currentData.reduce((max, row) => Math.max(max, parseInt(row['Sr. No']) || 0), 0);
-                    const newSrNo = maxSrNo + 1;
-                    const success = await addRowToDistributorSheet(newSrNo, normalizedDist, "");
-                    if (success) {
-                        addedItems.push(`Created new Distributor entry: "${normalizedDist}"`);
-                        currentData.push({ 'Sr. No': newSrNo.toString(), Distributor: normalizedDist, Destination: "" });
+                    const maxSrNo = currentData.reduce((m, r) => Math.max(m, parseInt(r[DIST_HDR.SR_NO]) || 0), 0);
+                    if (await addRowToDistributorSheetFull({ srNo: maxSrNo + 1, distributor: normalizedDist })) {
+                        addedItems.push(`Created new Consignee entry: "${normalizedDist}"`);
+                        currentData.push({
+                            [DIST_HDR.SR_NO]: String(maxSrNo + 1),
+                            [DIST_HDR.DISTRIBUTOR]: normalizedDist,
+                            [DIST_HDR.DESTINATION]: "",
+                            [DIST_HDR.CONSIGNOR]: "",
+                            [DIST_HDR.DRIVER_NAME]: ""
+                        });
                         dataModified = true;
                     }
                 }
-            }
-            else if (normalizedDest && !destExists) {
-                let targetRowIndex = -1;
+            } else if (normalizedDest && !destExists) {
+                let targetIdx = -1;
                 if (normalizedDist) {
-                    targetRowIndex = currentData.findIndex(row => (!row.Destination || row.Destination === "") && row.Distributor === normalizedDist);
+                    targetIdx = currentData.findIndex(r =>
+                        (!r[DIST_HDR.DESTINATION] || r[DIST_HDR.DESTINATION] === "") &&
+                        (r[DIST_HDR.DISTRIBUTOR] || "").trim() === normalizedDist);
                 }
-                if (targetRowIndex === -1) {
-                    targetRowIndex = currentData.findIndex(row => (!row.Destination || row.Destination === ""));
-                }
-                if (targetRowIndex !== -1) {
-                    const srNo = currentData[targetRowIndex]['Sr. No'];
-                    const existingDist = currentData[targetRowIndex].Distributor || "";
-                    const success = await updateDistributorRow(srNo, existingDist, normalizedDest);
-                    if (success) {
+                if (targetIdx === -1) targetIdx = currentData.findIndex(r => !r[DIST_HDR.DESTINATION] || r[DIST_HDR.DESTINATION] === "");
+                if (targetIdx !== -1) {
+                    const srNo = currentData[targetIdx][DIST_HDR.SR_NO];
+                    if (await updateDistributorRowFull(srNo, { destination: normalizedDest })) {
                         addedItems.push(`Added Destination "${normalizedDest}" to existing row`);
-                        currentData[targetRowIndex].Destination = normalizedDest;
+                        currentData[targetIdx][DIST_HDR.DESTINATION] = normalizedDest;
                         dataModified = true;
                     }
                 } else {
-                    const maxSrNo = currentData.reduce((max, row) => Math.max(max, parseInt(row['Sr. No']) || 0), 0);
-                    const newSrNo = maxSrNo + 1;
-                    const success = await addRowToDistributorSheet(newSrNo, "", normalizedDest);
-                    if (success) {
+                    const maxSrNo = currentData.reduce((m, r) => Math.max(m, parseInt(r[DIST_HDR.SR_NO]) || 0), 0);
+                    if (await addRowToDistributorSheetFull({ srNo: maxSrNo + 1, destination: normalizedDest })) {
                         addedItems.push(`Created new Destination entry: "${normalizedDest}"`);
-                        currentData.push({ 'Sr. No': newSrNo.toString(), Distributor: "", Destination: normalizedDest });
+                        currentData.push({
+                            [DIST_HDR.SR_NO]: String(maxSrNo + 1),
+                            [DIST_HDR.DISTRIBUTOR]: "",
+                            [DIST_HDR.DESTINATION]: normalizedDest,
+                            [DIST_HDR.CONSIGNOR]: "",
+                            [DIST_HDR.DRIVER_NAME]: ""
+                        });
                         dataModified = true;
                     }
                 }
             }
-            
+
+            /* ---------- Consignor ---------- */
+            if (normalizedConsignor) {
+                const exists = currentData.some(r => (r[DIST_HDR.CONSIGNOR] || "").trim() === normalizedConsignor);
+                if (!exists) {
+                    const emptyIdx = currentData.findIndex(r => !r[DIST_HDR.CONSIGNOR] || r[DIST_HDR.CONSIGNOR] === "");
+                    if (emptyIdx !== -1) {
+                        const srNo = currentData[emptyIdx][DIST_HDR.SR_NO];
+                        if (await updateDistributorRowFull(srNo, { consignor: normalizedConsignor })) {
+                            addedItems.push(`Added Consignor "${normalizedConsignor}" to existing row`);
+                            currentData[emptyIdx][DIST_HDR.CONSIGNOR] = normalizedConsignor;
+                            dataModified = true;
+                        }
+                    } else {
+                        const maxSrNo = currentData.reduce((m, r) => Math.max(m, parseInt(r[DIST_HDR.SR_NO]) || 0), 0);
+                        if (await addRowToDistributorSheetFull({ srNo: maxSrNo + 1, consignor: normalizedConsignor })) {
+                            addedItems.push(`Created new Consignor entry: "${normalizedConsignor}"`);
+                            currentData.push({
+                                [DIST_HDR.SR_NO]: String(maxSrNo + 1),
+                                [DIST_HDR.DISTRIBUTOR]: "",
+                                [DIST_HDR.DESTINATION]: "",
+                                [DIST_HDR.CONSIGNOR]: normalizedConsignor,
+                                [DIST_HDR.DRIVER_NAME]: ""
+                            });
+                            dataModified = true;
+                        }
+                    }
+                }
+            }
+
+            /* ---------- Driver Name ---------- */
+            if (normalizedDriver) {
+                const exists = currentData.some(r => (r[DIST_HDR.DRIVER_NAME] || "").trim() === normalizedDriver);
+                if (!exists) {
+                    const emptyIdx = currentData.findIndex(r => !r[DIST_HDR.DRIVER_NAME] || r[DIST_HDR.DRIVER_NAME] === "");
+                    if (emptyIdx !== -1) {
+                        const srNo = currentData[emptyIdx][DIST_HDR.SR_NO];
+                        if (await updateDistributorRowFull(srNo, { driverName: normalizedDriver })) {
+                            addedItems.push(`Added Driver "${normalizedDriver}" to existing row`);
+                            currentData[emptyIdx][DIST_HDR.DRIVER_NAME] = normalizedDriver;
+                            dataModified = true;
+                        }
+                    } else {
+                        const maxSrNo = currentData.reduce((m, r) => Math.max(m, parseInt(r[DIST_HDR.SR_NO]) || 0), 0);
+                        if (await addRowToDistributorSheetFull({ srNo: maxSrNo + 1, driverName: normalizedDriver })) {
+                            addedItems.push(`Created new Driver entry: "${normalizedDriver}"`);
+                            currentData.push({
+                                [DIST_HDR.SR_NO]: String(maxSrNo + 1),
+                                [DIST_HDR.DISTRIBUTOR]: "",
+                                [DIST_HDR.DESTINATION]: "",
+                                [DIST_HDR.CONSIGNOR]: "",
+                                [DIST_HDR.DRIVER_NAME]: normalizedDriver
+                            });
+                            dataModified = true;
+                        }
+                    }
+                }
+            }
+
             if (dataModified) {
-                localStorage.setItem(DIST_CACHE_KEY, JSON.stringify({
-                    data: currentData,
-                    timestamp: Date.now()
-                }));
+                localStorage.setItem(DIST_CACHE_KEY, JSON.stringify({ data: currentData, timestamp: Date.now() }));
                 updateDistributorOptionsFromData(currentData);
             }
             return { addedItems, dataModified };
         }
-        
+
         function renderTablePage1(filter = "") {
             if (!dom.tableBody) return;
             const searchLower = filter.toLowerCase();
             let filtered = allTrips.filter(t => {
-                const lr = (t["LR No"] || "").toString().toLowerCase();
-                const dist = (t["Distributor"] || "").toString().toLowerCase();
-                const sr = (t["Sr. No"] || "").toString().toLowerCase();
-                return lr.includes(searchLower) || dist.includes(searchLower) || sr.includes(searchLower);
+                const lr = (t[HDR.COC_LR_NO] || "").toString().toLowerCase();
+                const consignee = (t[HDR.CONSIGNEE] || "").toString().toLowerCase();
+                const sr = (t[HDR.SR_NO] || "").toString().toLowerCase();
+                return lr.includes(searchLower) || consignee.includes(searchLower) || sr.includes(searchLower);
             });
-            
+
             if (!filtered.length) {
                 dom.tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">✨ No trips found</td></tr>';
                 return;
             }
-            
+
             const fragment = document.createDocumentFragment();
             filtered.forEach(t => {
                 const row = document.createElement('tr');
                 const totalAmount = parseFloat(computeTotal(t)).toLocaleString();
-                // Display date in DD/MM/YYYY format for UI
-                const displayDate = formatDisplayDate(t["Date"]);
+                const displayDate = formatDisplayDate(t[HDR.DATE]);
                 row.innerHTML = `
-                    <td><strong>${escapeHtml(t["Sr. No"] || "")}</strong></td>
+                    <td><strong>${escapeHtml(t[HDR.SR_NO] || "")}</strong></td>
                     <td>${escapeHtml(displayDate)}</td>
-                    <td>${escapeHtml(t["LR No"] || "")}</td>
+                    <td>${escapeHtml(t[HDR.COC_LR_NO] || "")}</td>
                     <td><span class="total-badge">₹ ${totalAmount}</span></td>
-                    <td><button class="view-action-btn" data-sr="${escapeHtml(t["Sr. No"] || "")}">👁️ View</button></td>
+                    <td><button class="view-action-btn" data-sr="${escapeHtml(t[HDR.SR_NO] || "")}">👁️ View</button></td>
                 `;
                 fragment.appendChild(row);
             });
@@ -1362,25 +883,29 @@
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const srVal = btn.getAttribute('data-sr');
-                    const found = allTrips.find(tr => String(tr["Sr. No"]) === String(srVal));
-                    if (found) {
-                        currentViewTrip = found;
-                        showPage2(found);
-                    }
+                    const found = allTrips.find(tr => String(tr[HDR.SR_NO]) === String(srVal));
+                    if (found) { currentViewTrip = found; showPage2(found); }
                 });
             });
         }
-        
+
         function showPage2(trip) {
             if (!dom.detailsContainer) return;
-            const fields = ["Sr. No", "Trip No", "Date", "SO No", "LR No", "Start KM", "End KM", "Distance",
-                "Food Amt", "Advance", "Salary", "CNG Tank", "CNG Rate", "CNG Cost",
-                "Destination", "Distributor", "Unloading Charge", "EWay Bill No", "NEFT Date", "NEFT Amt", "Note"];
+            const fields = [
+                HDR.SR_NO, HDR.TRIP_NO, HDR.DATE, HDR.INVOICE_NO,
+                HDR.COC_LR_NO, HDR.SCL_LR_NO, HDR.LOAD_SHEET,
+                HDR.START_KM, HDR.END_KM, HDR.DISTANCE,
+                HDR.FOOD_AMT, HDR.ADVANCE, HDR.SALARY,
+                HDR.CNG_TANK, HDR.CNG_RATE, HDR.CNG_COST,
+                HDR.CONSIGNOR, HDR.CONSIGNEE, HDR.DESTINATION,
+				HDR.DRIVER_NAME,
+                HDR.UNLOADING_CHARGE, HDR.EWAY_BILL_NO,
+                HDR.NEFT_DATE, HDR.NEFT_AMT, HDR.NOTE
+            ];
             const fragment = document.createDocumentFragment();
             fields.forEach(f => {
                 let val = trip[f] !== undefined ? trip[f] : '';
-                // Display dates in DD/MM/YYYY format for UI
-                if (f === 'Date' || f === 'NEFT Date') val = formatDisplayDate(val);
+                if (f === HDR.DATE || f === HDR.NEFT_DATE) val = formatDisplayDate(val);
                 const card = document.createElement('div');
                 card.className = 'detail-card';
                 card.innerHTML = `<div class="detail-label">${f}</div><div class="detail-value">${escapeHtml(String(val)) || '—'}</div>`;
@@ -1391,13 +916,13 @@
             dom.page1?.classList.remove('active-page');
             dom.page2?.classList.add('active-page');
         }
-        
+
         function goToPage1() {
             dom.page2?.classList.remove('active-page');
             dom.page1?.classList.add('active-page');
             refreshInBackground();
         }
-        
+
         async function refreshInBackground() {
             const url = `${SCRIPT_URL}?spreadsheetId=${SPREADSHEET_ID}&sheetName=${SHEET_NAME}&_=${Date.now()}`;
             const response = await fetch(url);
@@ -1408,7 +933,7 @@
                 renderTablePage1(dom.searchInput?.value || "");
             }
         }
-        
+
         async function refreshAllData() {
             if (dom.refreshBtn) showSpinner(dom.refreshBtn, true);
             try {
@@ -1417,21 +942,18 @@
                 allTrips = await loadTripsFast();
                 await loadDistributorFast();
                 renderTablePage1(dom.searchInput?.value || "");
-            } catch (err) {
-                console.error("Refresh error:", err);
-            } finally {
-                if (dom.refreshBtn) showSpinner(dom.refreshBtn, false);
-            }
+            } catch (err) { console.error("Refresh error:", err); }
+            finally { if (dom.refreshBtn) showSpinner(dom.refreshBtn, false); }
         }
-        
+
         function findRowIndexBySrNo(sr) {
-            const idx = allTrips.findIndex(t => String(t["Sr. No"]) === String(sr));
+            const idx = allTrips.findIndex(t => String(t[HDR.SR_NO]) === String(sr));
             return idx !== -1 ? idx + 2 : null;
         }
-        
+
         async function deleteCurrentTrip() {
             if (!currentViewTrip) return;
-            const sr = currentViewTrip["Sr. No"];
+            const sr = currentViewTrip[HDR.SR_NO];
             const rowIdx = findRowIndexBySrNo(sr);
             if (!rowIdx) { showModal("Row error", "Error"); return; }
             showModal(`⚠️ Do you want to Delete Trip No ${sr}?`, "Confirm Delete", true, async () => {
@@ -1452,59 +974,82 @@
                         showModal("✅ Deleted successfully!", "Success", false, null, 1200);
                         await refreshAllData();
                         goToPage1();
-                    } else {
-                        showModal("Delete failed", "Error");
-                    }
-                } catch (err) {
-                    showModal("Error: " + err.message, "Error");
-                } finally {
-                    if (dom.deleteBtn) showSpinner(dom.deleteBtn, false);
-                }
+                    } else { showModal("Delete failed", "Error"); }
+                } catch (err) { showModal("Error: " + err.message, "Error"); }
+                finally { if (dom.deleteBtn) showSpinner(dom.deleteBtn, false); }
             });
         }
-        
+
         function buildFormHtml(trip = null, isEdit = false) {
             const def = {
-                "Trip No": "", "Date": "", "SO No": "", "LR No": "", "Start KM": "0", "End KM": "0", "Distance": "0",
-                "Food Amt": "0", "Advance": "0", "Salary": "0", "CNG Tank": "FIX", "CNG Rate": DEFAULT_CNG_RATE, "CNG Cost": "",
-                "Destination": "", "Distributor": "", "Unloading Charge": "0", "EWay Bill No": "", "NEFT Date": "", "NEFT Amt": "0", "Note": ""
+                [HDR.TRIP_NO]: "",
+                [HDR.DATE]: "",
+                [HDR.INVOICE_NO]: "",
+                [HDR.COC_LR_NO]: "",
+                [HDR.SCL_LR_NO]: "",
+                [HDR.LOAD_SHEET]: "",
+                [HDR.START_KM]: "0",
+                [HDR.END_KM]: "0",
+                [HDR.DISTANCE]: "0",
+                [HDR.FOOD_AMT]: "0",
+                [HDR.ADVANCE]: "0",
+                [HDR.SALARY]: "0",
+                [HDR.CNG_TANK]: "FIX",
+                [HDR.CNG_RATE]: DEFAULT_CNG_RATE,
+                [HDR.CNG_COST]: "",
+				[HDR.CONSIGNOR]: "",
+                [HDR.CONSIGNEE]: "",
+                [HDR.DESTINATION]: "",
+				[HDR.DRIVER_NAME]: "",        // ← was "Driver Name": ""
+                [HDR.UNLOADING_CHARGE]: "0",
+                [HDR.EWAY_BILL_NO]: "",
+                [HDR.NEFT_DATE]: "",
+                [HDR.NEFT_AMT]: "0",
+                [HDR.NOTE]: "",
+                "Driver Name": ""
             };
             if (trip) {
                 Object.keys(def).forEach(k => { if (trip[k] !== undefined) def[k] = trip[k]; });
             }
-            const isFix = (def["CNG Tank"] === "FIX");
-            // Convert stored dates from DD/MM/YYYY to YYYY-MM-DD for input fields
-            const dateValue = def["Date"] ? formatToYYYYMMDD(def["Date"]) : "";
-            const neftDateValue = def["NEFT Date"] ? formatToYYYYMMDD(def["NEFT Date"]) : "";
-            
+            const isFix = (def[HDR.CNG_TANK] === "FIX");
+            const dateValue = def[HDR.DATE] ? formatToYYYYMMDD(def[HDR.DATE]) : "";
+            const neftDateValue = def[HDR.NEFT_DATE] ? formatToYYYYMMDD(def[HDR.NEFT_DATE]) : "";
+
             return `
                 <form id="dynamicTripForm">
                     <div class="form-grid">
-                        <div class="field"><label>Trip No</label><input type="number" id="editTripNo" value="${escapeHtml(def["Trip No"])}"></div>
+                        <div class="field"><label>Trip No</label><input type="number" id="editTripNo" value="${escapeHtml(def[HDR.TRIP_NO])}"></div>
                         <div class="field"><label>Date *</label><input type="date" id="editDate" value="${dateValue}" required></div>
-                        <div class="field"><label>SO No</label><input type="number" id="editSoNo" value="${escapeHtml(def["SO No"])}"></div>
-                        <div class="field"><label>LR No</label><input type="text" id="editLrNo" value="${escapeHtml(def["LR No"])}"></div>
-                        <div class="field"><label>Start KM</label><input type="number" id="editStartKm" value="${escapeHtml(def["Start KM"])}"></div>
-                        <div class="field"><label>End KM</label><input type="number" id="editEndKm" value="${escapeHtml(def["End KM"])}"></div>
-                        <div class="field"><label>Distance</label><input type="text" id="editDistance" disabled value="${escapeHtml(def["Distance"])}"></div>
-                        <div class="field"><label>Food Amt</label><input type="number" id="editFoodAmt" value="${escapeHtml(def["Food Amt"])}"></div>
-                        <div class="field"><label>Advance</label><input type="number" id="editAdvance" value="${escapeHtml(def["Advance"])}"></div>
-                        <div class="field"><label>Salary</label><input type="number" id="editSalary" value="${escapeHtml(def["Salary"])}"></div>
+                        <div class="field"><label>Invoice No</label><input type="number" id="editInvoiceNo" value="${escapeHtml(def[HDR.INVOICE_NO])}"></div>
+                        <div class="field"><label>Coc LR No (Load ID)</label><input type="number" id="editCocLrNo" value="${escapeHtml(def[HDR.COC_LR_NO])}"></div>
+                        <div class="field"><label>SCL LR No</label><input type="number" id="editSclLrNo" value="${escapeHtml(def[HDR.SCL_LR_NO])}"></div>
+                        <div class="field"><label>Load Sheet</label><input type="number" id="editLoadSheet" value="${escapeHtml(def[HDR.LOAD_SHEET])}"></div>
+                        <div class="field"><label>Start KM</label><input type="number" id="editStartKm" value="${escapeHtml(def[HDR.START_KM])}"></div>
+                        <div class="field"><label>End KM</label><input type="number" id="editEndKm" value="${escapeHtml(def[HDR.END_KM])}"></div>
+                        <div class="field"><label>Distance</label><input type="text" id="editDistance" disabled value="${escapeHtml(def[HDR.DISTANCE])}"></div>
+                        <div class="field"><label>Food Amt</label><input type="number" id="editFoodAmt" value="${escapeHtml(def[HDR.FOOD_AMT])}"></div>
+                        <div class="field"><label>Advance</label><input type="number" id="editAdvance" value="${escapeHtml(def[HDR.ADVANCE])}"></div>
+                        <div class="field"><label>Salary</label><input type="number" id="editSalary" value="${escapeHtml(def[HDR.SALARY])}"></div>
                         <div class="field"><label>CNG Tank</label>
                             <div class="cng-panel">
                                 <label class="fix-toggle"><input type="checkbox" id="editCngFixToggle" ${isFix ? "checked" : ""}> FIX Mode</label>
-                                <input type="number" id="editCngManualLiters" placeholder="Manual liters" ${isFix ? "disabled" : ""} value="${!isFix ? escapeHtml(def["CNG Tank"]) : ""}">
+                                <input type="number" id="editCngManualLiters" placeholder="Manual liters" ${isFix ? "disabled" : ""} value="${!isFix ? escapeHtml(def[HDR.CNG_TANK]) : ""}">
                             </div>
                         </div>
-                        <div class="field"><label>CNG Rate</label><input type="number" step="0.01" id="editCngRate" value="${escapeHtml(def["CNG Rate"])}"></div>
-                        <div class="field"><label>CNG Cost</label><input type="number" id="editCngCost" value="${escapeHtml(def["CNG Cost"])}"></div>
-                        <div class="field autocomplete-wrap"><label>Destination</label><input type="text" id="editDestination" value="${escapeHtml(def["Destination"])}" autocomplete="off"><div id="destAutoList" class="autocomplete-list"></div></div>
-                        <div class="field autocomplete-wrap"><label>Distributor</label><input type="text" id="editDistributor" value="${escapeHtml(def["Distributor"])}" autocomplete="off"><div id="distAutoList" class="autocomplete-list"></div></div>
-                        <div class="field"><label>Unloading Charge</label><input type="number" id="editUnloadingCharge" value="${escapeHtml(def["Unloading Charge"])}"></div>
-                        <div class="field"><label>EWay Bill No</label><input type="text" id="editEwayBill" value="${escapeHtml(def["EWay Bill No"])}"></div>
+                        <div class="field"><label>CNG Rate</label><input type="number" step="0.01" id="editCngRate" value="${escapeHtml(def[HDR.CNG_RATE])}"></div>
+                        <div class="field"><label>CNG Cost</label><input type="number" id="editCngCost" value="${escapeHtml(def[HDR.CNG_COST])}"></div>
+                        <div class="field autocomplete-wrap"><label>Consignor</label><input type="text" id="editConsignor" value="${escapeHtml(def[HDR.CONSIGNOR])}" autocomplete="off"><div id="consignorAutoList" class="autocomplete-list"></div></div>
+                        <div class="field autocomplete-wrap"><label>Consignee</label><input type="text" id="editConsignee" value="${escapeHtml(def[HDR.CONSIGNEE])}" autocomplete="off"><div id="consigneeAutoList" class="autocomplete-list"></div></div>
+						<div class="field autocomplete-wrap"><label>Destination</label><input type="text" id="editDestination" value="${escapeHtml(def[HDR.DESTINATION])}" autocomplete="off"><div id="destAutoList" class="autocomplete-list"></div></div>
+                        <div class="field"><label>Unloading Charge</label><input type="number" id="editUnloadingCharge" value="${escapeHtml(def[HDR.UNLOADING_CHARGE])}"></div>
+                        <div class="field"><label>EWay Bill No</label><input type="text" id="editEwayBill" value="${escapeHtml(def[HDR.EWAY_BILL_NO])}"></div>
                         <div class="field"><label>NEFT Date</label><input type="date" id="editNeftDate" value="${neftDateValue}"></div>
-                        <div class="field"><label>NEFT Amt</label><input type="number" id="editNeftAmt" value="${escapeHtml(def["NEFT Amt"])}"></div>
-                        <div class="field fullwidth"><label>Note</label><textarea id="editNote" rows="2">${escapeHtml(def["Note"])}</textarea></div>
+                        <div class="field"><label>NEFT Amt</label><input type="number" id="editNeftAmt" value="${escapeHtml(def[HDR.NEFT_AMT])}"></div>
+                        <div class="field fullwidth autocomplete-wrap"><label>Driver Name</label>
+                            <input type="text" id="editDriverName" value="${escapeHtml(def[HDR.DRIVER_NAME] || '')}" autocomplete="off">
+                            <div id="driverAutoList" class="autocomplete-list"></div>
+                        </div>
+                        <div class="field fullwidth"><label>Note</label><textarea id="editNote" rows="2">${escapeHtml(def[HDR.NOTE])}</textarea></div>
                     </div>
                     <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 1.5rem;">
                         <button type="button" id="cancelFormBtn" class="btn btn-outline">Cancel</button>
@@ -1513,7 +1058,7 @@
                 </form>
             `;
         }
-        
+
         function setupAutocomplete(inputId, listId, optionsArray) {
             const input = document.getElementById(inputId);
             const listEl = document.getElementById(listId);
@@ -1532,9 +1077,7 @@
                             input.dispatchEvent(new Event('input', { bubbles: true }));
                         });
                     });
-                } else {
-                    listEl.style.display = 'none';
-                }
+                } else { listEl.style.display = 'none'; }
             }
             input.addEventListener('input', (e) => showOptions(e.target.value));
             input.addEventListener('focus', () => showOptions(input.value));
@@ -1543,23 +1086,15 @@
                 if (!listEl.contains(e.target) && e.target !== input) listEl.style.display = 'none';
             });
         }
-        
-        /* ======================== FIXED FORM ATTACHMENT ======================== */
+
         function attachFormEvents(isEdit, rowIdx) {
             const form = document.getElementById('dynamicTripForm');
-            if (form) {
-                // Use single onsubmit handler instead of addEventListener to prevent duplicates
-                form.onsubmit = (e) => {
-                    handleFormSubmit(e, isEdit, rowIdx);
-                };
-            }
-            
+            if (form) form.onsubmit = (e) => handleFormSubmit(e, isEdit, rowIdx);
             document.getElementById('cancelFormBtn')?.addEventListener('click', () => dom.formModal?.classList.remove('active'));
-            
             const start = document.getElementById('editStartKm');
             const end = document.getElementById('editEndKm');
             const distField = document.getElementById('editDistance');
-            const updateDist = () => { 
+            const updateDist = () => {
                 if (distField && start && end) {
                     const startVal = parseFloat(start.value) || 0;
                     const endVal = parseFloat(end.value) || 0;
@@ -1568,12 +1103,11 @@
             };
             start?.addEventListener('input', updateDist);
             end?.addEventListener('input', updateDist);
-            
             const fixToggle = document.getElementById('editCngFixToggle');
             const manualLit = document.getElementById('editCngManualLiters');
             const rateF = document.getElementById('editCngRate');
             const costF = document.getElementById('editCngCost');
-            const updateManualCost = () => { 
+            const updateManualCost = () => {
                 if (!fixToggle?.checked && manualLit && rateF && costF) {
                     const liters = parseFloat(manualLit.value) || 0;
                     const rate = parseFloat(rateF.value) || 0;
@@ -1581,109 +1115,63 @@
                 }
             };
             fixToggle?.addEventListener('change', () => {
-                if (fixToggle.checked) { 
-                    manualLit.disabled = true; 
-                    manualLit.value = ""; 
-                    costF.disabled = false; 
-                } else { 
-                    manualLit.disabled = false; 
-                    updateManualCost(); 
-                    costF.disabled = true; 
-                }
+                if (fixToggle.checked) { manualLit.disabled = true; manualLit.value = ""; costF.disabled = false; }
+                else { manualLit.disabled = false; updateManualCost(); costF.disabled = true; }
             });
             manualLit?.addEventListener('input', updateManualCost);
             rateF?.addEventListener('input', updateManualCost);
             updateDist();
         }
-        
-        /* ======================== COMPLETELY FIXED FORM SUBMIT HANDLER ======================== */
+
         async function handleFormSubmit(e, isEdit, rowIdx) {
-            // Prevent default form submission
             e.preventDefault();
-            
-            // Prevent double submissions
-            if (saveInProgress) {
-                console.log('Save already in progress, ignoring duplicate submission');
-                return;
-            }
+            if (saveInProgress) { console.log('Save already in progress'); return; }
             saveInProgress = true;
-            
-            // Force date inputs to commit their values (important for some browsers)
+
             const dateInput = document.getElementById('editDate');
             const neftDateInput = document.getElementById('editNeftDate');
-            
             if (dateInput) dateInput.blur();
             if (neftDateInput) neftDateInput.blur();
-            
-            // Get the save button for spinner control
+
             const saveBtn = document.getElementById('saveUpdateBtn');
             showSpinner(saveBtn, true);
-            
-            // Read date values directly from inputs (YYYY-MM-DD format)
+
             const dateValue = dateInput?.value || "";
             const neftDateValue = neftDateInput?.value || "";
-            
-            // Debug logging
-            console.log('Raw Date value (YYYY-MM-DD):', dateValue);
-            console.log('Raw NEFT Date value (YYYY-MM-DD):', neftDateValue);
-            
-            // Validate Date field (required)
+
             if (!dateValue) {
                 showModal('❌ Date is required. Please select a date.', 'Validation Error');
-                saveInProgress = false;
-                showSpinner(saveBtn, false);
-                return;
+                saveInProgress = false; showSpinner(saveBtn, false); return;
             }
-            
-            // Validate Date format (must be YYYY-MM-DD)
             if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
                 showModal('❌ Invalid Date format. Please select a valid date.', 'Validation Error');
-                saveInProgress = false;
-                showSpinner(saveBtn, false);
-                return;
+                saveInProgress = false; showSpinner(saveBtn, false); return;
             }
-            
-            // Validate NEFT Date format if provided (must be YYYY-MM-DD or empty)
             if (neftDateValue && !/^\d{4}-\d{2}-\d{2}$/.test(neftDateValue)) {
                 showModal('❌ Invalid NEFT Date format. Please select a valid date.', 'Validation Error');
-                saveInProgress = false;
-                showSpinner(saveBtn, false);
-                return;
+                saveInProgress = false; showSpinner(saveBtn, false); return;
             }
-            
-            // Validate that the date is actually valid (e.g., not Feb 31)
             const [year, month, day] = dateValue.split('-');
             const testDate = new Date(year, month - 1, day);
-            if (isNaN(testDate.getTime()) || 
-                testDate.getFullYear() != year || 
-                testDate.getMonth() + 1 != month || 
-                testDate.getDate() != day) {
+            if (isNaN(testDate.getTime()) || testDate.getFullYear() != year || testDate.getMonth() + 1 != month || testDate.getDate() != day) {
                 showModal('❌ Invalid date. Please select a valid date.', 'Validation Error');
-                saveInProgress = false;
-                showSpinner(saveBtn, false);
-                return;
+                saveInProgress = false; showSpinner(saveBtn, false); return;
             }
-            
-            // Validate NEFT date if provided
             if (neftDateValue) {
                 const [neftYear, neftMonth, neftDay] = neftDateValue.split('-');
                 const neftTestDate = new Date(neftYear, neftMonth - 1, neftDay);
-                if (isNaN(neftTestDate.getTime()) || 
-                    neftTestDate.getFullYear() != neftYear || 
-                    neftTestDate.getMonth() + 1 != neftMonth || 
-                    neftTestDate.getDate() != neftDay) {
+                if (isNaN(neftTestDate.getTime()) || neftTestDate.getFullYear() != neftYear || neftTestDate.getMonth() + 1 != neftMonth || neftTestDate.getDate() != neftDay) {
                     showModal('❌ Invalid NEFT date. Please select a valid date.', 'Validation Error');
-                    saveInProgress = false;
-                    showSpinner(saveBtn, false);
-                    return;
+                    saveInProgress = false; showSpinner(saveBtn, false); return;
                 }
             }
-            
-            // Capture all other form values
+
             const formData = {
                 tripNo: document.getElementById('editTripNo')?.value || "",
-                soNo: document.getElementById('editSoNo')?.value || "",
-                lrNo: document.getElementById('editLrNo')?.value || "",
+                invoiceNo: document.getElementById('editInvoiceNo')?.value || "",
+                cocLrNo: document.getElementById('editCocLrNo')?.value || "",
+                sclLrNo: document.getElementById('editSclLrNo')?.value || "",
+                loadSheet: document.getElementById('editLoadSheet')?.value || "",
                 startKm: document.getElementById('editStartKm')?.value || "0",
                 endKm: document.getElementById('editEndKm')?.value || "0",
                 foodAmt: document.getElementById('editFoodAmt')?.value || "0",
@@ -1691,104 +1179,95 @@
                 salary: document.getElementById('editSalary')?.value || "0",
                 cngRate: document.getElementById('editCngRate')?.value || DEFAULT_CNG_RATE,
                 cngCost: document.getElementById('editCngCost')?.value || "0",
-                destination: document.getElementById('editDestination')?.value || "",
-                distributor: document.getElementById('editDistributor')?.value || "",
+                consignor: document.getElementById('editConsignor')?.value || "",
+                consignee: document.getElementById('editConsignee')?.value || "",
+				destination: document.getElementById('editDestination')?.value || "",
                 unloadingCharge: document.getElementById('editUnloadingCharge')?.value || "0",
                 ewayBill: document.getElementById('editEwayBill')?.value || "",
                 neftAmt: document.getElementById('editNeftAmt')?.value || "0",
-                note: document.getElementById('editNote')?.value || ""
+                note: document.getElementById('editNote')?.value || "",
+                driverName: document.getElementById('editDriverName')?.value || ""
             };
-            
+
             const isFix = document.getElementById('editCngFixToggle')?.checked;
             let cngTank = isFix ? "FIX" : (document.getElementById('editCngManualLiters')?.value || "");
-            
-            // Calculate distance
             const distance = Math.max(0, (parseFloat(formData.endKm) || 0) - (parseFloat(formData.startKm) || 0));
-            
-            // Calculate CNG cost for manual mode
             let finalCngCost = parseFloat(formData.cngCost) || 0;
             if (!isFix) {
                 const manualLiters = parseFloat(document.getElementById('editCngManualLiters')?.value || "0");
                 const rate = parseFloat(formData.cngRate) || 0;
                 finalCngCost = Math.round(manualLiters * rate);
             }
-            
-            // Build params for Google Sheets - Send dates in YYYY-MM-DD format
+
             const params = new URLSearchParams();
             params.append("action", isEdit ? "update" : "insert");
             params.append("spreadsheetId", SPREADSHEET_ID);
             params.append("sheetName", SHEET_NAME);
             if (isEdit && rowIdx) params.append("rowIndex", rowIdx);
-            params.append("Trip No", formData.tripNo);
-            params.append("Date", dateValue);  // Send as YYYY-MM-DD - NO CONVERSION
-            params.append("SO No", formData.soNo);
-            params.append("LR No", formData.lrNo);
-            params.append("Start KM", formData.startKm);
-            params.append("End KM", formData.endKm);
-            params.append("Distance", distance);
-            params.append("Food Amt", formData.foodAmt);
-            params.append("Advance", formData.advance);
-            params.append("Salary", formData.salary);
-            params.append("CNG Tank", cngTank);
-            params.append("CNG Rate", formData.cngRate);
-            params.append("CNG Cost", finalCngCost);
-            params.append("Destination", formData.destination);
-            params.append("Distributor", formData.distributor);
-            params.append("Unloading Charge", formData.unloadingCharge);
-            params.append("EWay Bill No", formData.ewayBill);
-            params.append("NEFT Date", neftDateValue);  // Send as YYYY-MM-DD - NO CONVERSION
-            params.append("NEFT Amt", formData.neftAmt);
-            params.append("Note", formData.note);
-            
-            // Log what we're sending
-            console.log('Sending to Google Sheets (YYYY-MM-DD format):', {
-                Date: dateValue,
-                NEFTDate: neftDateValue || '(empty)',
-                action: isEdit ? "update" : "insert"
-            });
-            
+            params.append(HDR.TRIP_NO, formData.tripNo);
+            params.append(HDR.DATE, dateValue);
+            params.append(HDR.INVOICE_NO, formData.invoiceNo);
+            params.append(HDR.COC_LR_NO, formData.cocLrNo);
+            params.append(HDR.SCL_LR_NO, formData.sclLrNo);
+            params.append(HDR.LOAD_SHEET, formData.loadSheet);
+            params.append(HDR.START_KM, formData.startKm);
+            params.append(HDR.END_KM, formData.endKm);
+            params.append(HDR.DISTANCE, distance);
+            params.append(HDR.FOOD_AMT, formData.foodAmt);
+            params.append(HDR.ADVANCE, formData.advance);
+            params.append(HDR.SALARY, formData.salary);
+            params.append(HDR.CNG_TANK, cngTank);
+            params.append(HDR.CNG_RATE, formData.cngRate);
+            params.append(HDR.CNG_COST, finalCngCost);
+			params.append(HDR.CONSIGNOR, formData.consignor);
+            params.append(HDR.CONSIGNEE, formData.consignee);
+            params.append(HDR.DESTINATION, formData.destination);
+			params.append(HDR.DRIVER_NAME, formData.driverName);   // ← NEW: save to trip sheet
+            params.append(HDR.UNLOADING_CHARGE, formData.unloadingCharge);
+            params.append(HDR.EWAY_BILL_NO, formData.ewayBill);
+            params.append(HDR.NEFT_DATE, neftDateValue);
+            params.append(HDR.NEFT_AMT, formData.neftAmt);
+            params.append(HDR.NOTE, formData.note);
+
             try {
-                // Use AbortController for timeout
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
-                
+                const timeoutId = setTimeout(() => controller.abort(), 30000);
                 const response = await fetch(SCRIPT_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/x-www-form-urlencoded" },
                     body: params.toString(),
                     signal: controller.signal
                 });
-                
                 clearTimeout(timeoutId);
                 const result = await response.json();
-                
+
                 if (result.status === "success") {
                     let distributorMsg = "";
-                    if (formData.distributor || formData.destination) {
+                    if (formData.consignee || formData.destination || formData.consignor || formData.driverName) {
                         try {
                             const existingData = await fetchExistingDistributorData(true);
-                            const distResult = await smartSaveToDistributorSheet(formData.distributor, formData.destination, existingData);
+                            const distResult = await smartSaveToDistributorSheet(
+                                formData.consignee,
+                                formData.destination,
+                                formData.consignor,
+                                formData.driverName,
+                                existingData
+                            );
                             if (distResult.addedItems.length > 0) distributorMsg = `<br><br>📌 ${distResult.addedItems.join('<br>')}`;
                             await loadDistributorFast();
-                        } catch (err) { 
+                        } catch (err) {
                             console.error('Distributor save error:', err);
-                            distributorMsg = `<br><br>⚠️ Note: Trip saved, but Distributor sheet update failed.`; 
+                            distributorMsg = `<br><br>⚠️ Note: Trip saved, but Distributor sheet update failed.`;
                         }
                     }
-                    
+
                     showModal(`${isEdit ? "✅ Trip updated" : "✅ Trip saved"} successfully!${distributorMsg}`, "Success", false, null, 2000);
-                    
-                    // Wait 500ms before closing modal and refreshing to ensure success message is seen
                     await new Promise(resolve => setTimeout(resolve, 500));
-                    
-                    // Close modal AFTER success and delay
                     dom.formModal?.classList.remove('active');
-                    
-                    // Refresh data and go back to page 1
                     await refreshAllData();
                     goToPage1();
-                } else { 
-                    showModal("❌ Error: " + (result.message || "Unknown error"), "Error"); 
+                } else {
+                    showModal("❌ Error: " + (result.message || "Unknown error"), "Error");
                 }
             } catch (err) {
                 console.error('Save error:', err);
@@ -1797,12 +1276,12 @@
                 } else {
                     showModal("❌ Error: " + err.message, "Error");
                 }
-            } finally { 
-                saveInProgress = false;  // Release the lock
+            } finally {
+                saveInProgress = false;
                 showSpinner(saveBtn, false);
             }
         }
-        
+
         async function openAddModal() {
             if (!dom.formModalBody) return;
             dom.formModalBody.innerHTML = '<div style="text-align: center; padding: 40px;"><div class="spinner"></div><p style="margin-top: 12px;">Loading form...</p></div>';
@@ -1811,14 +1290,16 @@
             dom.formModalBody.innerHTML = buildFormHtml(null, false);
             setTimeout(() => {
                 setupAutocomplete('editDestination', 'destAutoList', destinationOptions);
-                setupAutocomplete('editDistributor', 'distAutoList', distributorOptions);
+                setupAutocomplete('editConsignor', 'consignorAutoList', consignorOptions);
+                setupAutocomplete('editConsignee', 'consigneeAutoList', distributorOptions);
+                setupAutocomplete('editDriverName', 'driverAutoList', driverNameOptions);
                 attachFormEvents(false, null);
             }, 20);
         }
-        
+
         async function openEditModal() {
             if (!currentViewTrip || !dom.formModalBody) return;
-            const rowIdx = findRowIndexBySrNo(currentViewTrip["Sr. No"]);
+            const rowIdx = findRowIndexBySrNo(currentViewTrip[HDR.SR_NO]);
             if (!rowIdx) { showModal("Row error", "Error"); return; }
             dom.formModalBody.innerHTML = '<div style="text-align: center; padding: 40px;"><div class="spinner"></div><p style="margin-top: 12px;">Loading edit form...</p></div>';
             dom.formModal.classList.add('active');
@@ -1826,29 +1307,58 @@
             dom.formModalBody.innerHTML = buildFormHtml(currentViewTrip, true);
             setTimeout(() => {
                 setupAutocomplete('editDestination', 'destAutoList', destinationOptions);
-                setupAutocomplete('editDistributor', 'distAutoList', distributorOptions);
+                setupAutocomplete('editConsignor', 'consignorAutoList', consignorOptions);
+                setupAutocomplete('editConsignee', 'consigneeAutoList', distributorOptions);
+                setupAutocomplete('editDriverName', 'driverAutoList', driverNameOptions);
                 attachFormEvents(true, rowIdx);
             }, 20);
         }
-        
+
         async function fastInit() {
             cacheDomElements();
             if (dom.tableBody) dom.tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;"><div class="spinner"></div> Loading trips...</td></tr>';
-            const [tripsData] = await Promise.all([loadTripsFast(), loadDistributorFast()]);
+            await Promise.all([loadTripsFast(), loadDistributorFast()]);
             renderTablePage1("");
             setTimeout(() => { refreshInBackground(); loadDistributorFast(); }, 3000);
-            dom.refreshBtn?.addEventListener('click', async () => { if (dom.refreshBtn) showSpinner(dom.refreshBtn, true); try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(DIST_CACHE_KEY); allTrips = await loadTripsFast(); await loadDistributorFast(); renderTablePage1(dom.searchInput?.value || ""); } catch (err) { showModal("❌ Refresh failed: " + err.message, "Error"); } finally { if (dom.refreshBtn) showSpinner(dom.refreshBtn, false); } });
-            if (dom.mobileRefreshBtn) dom.mobileRefreshBtn.addEventListener('click', async () => { if (dom.mobileRefreshBtn) showSpinner(dom.mobileRefreshBtn, true); try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(DIST_CACHE_KEY); allTrips = await loadTripsFast(); await loadDistributorFast(); renderTablePage1(dom.searchInput?.value || ""); } catch (err) { showModal("❌ Refresh failed: " + err.message, "Error"); } finally { if (dom.mobileRefreshBtn) showSpinner(dom.mobileRefreshBtn, false); } });
+
+            dom.refreshBtn?.addEventListener('click', async () => {
+                if (dom.refreshBtn) showSpinner(dom.refreshBtn, true);
+                try {
+                    localStorage.removeItem(CACHE_KEY);
+                    localStorage.removeItem(DIST_CACHE_KEY);
+                    allTrips = await loadTripsFast();
+                    await loadDistributorFast();
+                    renderTablePage1(dom.searchInput?.value || "");
+                } catch (err) { showModal("❌ Refresh failed: " + err.message, "Error"); }
+                finally { if (dom.refreshBtn) showSpinner(dom.refreshBtn, false); }
+            });
+
+            if (dom.mobileRefreshBtn) dom.mobileRefreshBtn.addEventListener('click', async () => {
+                if (dom.mobileRefreshBtn) showSpinner(dom.mobileRefreshBtn, true);
+                try {
+                    localStorage.removeItem(CACHE_KEY);
+                    localStorage.removeItem(DIST_CACHE_KEY);
+                    allTrips = await loadTripsFast();
+                    await loadDistributorFast();
+                    renderTablePage1(dom.searchInput?.value || "");
+                } catch (err) { showModal("❌ Refresh failed: " + err.message, "Error"); }
+                finally { if (dom.mobileRefreshBtn) showSpinner(dom.mobileRefreshBtn, false); }
+            });
+
             dom.addNewBtn?.addEventListener('click', openAddModal);
             if (dom.mobileAddBtn) dom.mobileAddBtn.addEventListener('click', () => dom.addNewBtn?.click());
             dom.backBtn?.addEventListener('click', goToPage1);
             dom.editBtn?.addEventListener('click', openEditModal);
             dom.deleteBtn?.addEventListener('click', deleteCurrentTrip);
-            dom.searchInput?.addEventListener('input', (e) => { if (searchDebounceTimer) clearTimeout(searchDebounceTimer); searchDebounceTimer = setTimeout(() => renderTablePage1(e.target.value), 300); });
+            dom.searchInput?.addEventListener('input', (e) => {
+                if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+                searchDebounceTimer = setTimeout(() => renderTablePage1(e.target.value), 300);
+            });
             document.getElementById('closeGlobalModal')?.addEventListener('click', () => dom.globalModal?.classList.remove('active'));
             document.getElementById('closeFormModalBtn')?.addEventListener('click', () => dom.formModal?.classList.remove('active'));
             window.onclick = (e) => { if (e.target.classList?.contains('modal-overlay')) e.target.classList.remove('active'); };
         }
+
         fastInit();
     </script>
 </body>
